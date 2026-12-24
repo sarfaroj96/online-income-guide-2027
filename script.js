@@ -42,37 +42,8 @@
 
   /* ---------- Analytics Placeholders (only activate when real IDs exist) ---------- */
   const initAnalytics = () => {
-    if (cfg.metaPixelId) {
-      /* eslint-disable */
-      !(function (f, b, e, v, n, t, s) {
-        if (f.fbq) return;
-        n = f.fbq = function () {
-          n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
-        };
-        if (!f._fbq) f._fbq = n;
-        n.push = n;
-        n.loaded = true;
-        n.version = '2.0';
-        n.queue = [];
-        t = b.createElement(e);
-        t.async = true;
-        t.src = v;
-        s = b.getElementsByTagName(e)[0];
-        s.parentNode.insertBefore(t, s);
-      })(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
-      /* eslint-enable */
-      window.fbq('init', cfg.metaPixelId);
-      window.fbq('track', 'PageView');
-      if (!document.body.hasAttribute('data-page-thankyou')) {
-        window.fbq('track', 'ViewContent', {
-          content_name: cfg.productTitle,
-          content_ids: [cfg.productId],
-          content_type: 'product',
-          value: cfg.offerPrice || 99,
-          currency: cfg.currency || 'INR'
-        });
-      }
-    }
+    // Meta Pixel base code lives in index.html <head> (PageView + ViewContent).
+    // InitiateCheckout / Purchase are fired via trackEvent below.
 
     if (cfg.ga4MeasurementId) {
       const s = document.createElement('script');
