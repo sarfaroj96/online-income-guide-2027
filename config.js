@@ -26,8 +26,8 @@ window.SITE_CONFIG = {
   bonusTrackerDownloadUrl: '',
   bonusPromptsDownloadUrl: '',
 
-  // Support / Contact Info (replace with your real business email / WhatsApp)
-  supportEmail: 'support@example.com',
+  // Support / Contact Info
+  supportEmail: 'sksarfaroj123@gmail.com',
   supportNote: 'Response typically within 24–48 business hours',
   businessLocation: 'India',
 

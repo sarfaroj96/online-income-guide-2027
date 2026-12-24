@@ -1773,3 +1773,232 @@ button {
     display: none;
   }
 }
+
+/* ---------- Conversion additions: hero support, guide-use steps, fit check, trust ---------- */
+.hero-support {
+  margin: 10px 0 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.hero-support a,
+.final-trust a,
+.faq-a-inner a {
+  color: #fde047;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  overflow-wrap: anywhere;
+}
+
+.hero-support a:hover,
+.final-trust a:hover,
+.faq-a-inner a:hover {
+  color: #fef08a;
+}
+
+.cta-micro-center {
+  justify-content: center;
+}
+
+.use-steps {
+  list-style: none;
+  margin: 0 auto 34px;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+  max-width: 860px;
+}
+
+.use-step {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 20px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+}
+
+.use-step-num {
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--purple-600), var(--indigo-500));
+  color: #fff;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  box-shadow: 0 8px 22px rgba(124, 58, 237, 0.38);
+}
+
+.use-step h3 {
+  margin: 4px 0 6px;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.use-step p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+.fit-grid {
+  display: grid;
+  gap: 16px;
+  max-width: 980px;
+  margin: 0 auto 22px;
+}
+
+.fit-card {
+  padding: 24px 22px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-glass);
+  box-shadow: var(--shadow-card);
+}
+
+.fit-card-yes {
+  border: 1px solid rgba(34, 197, 94, 0.42);
+}
+
+.fit-card-no {
+  border: 1px solid rgba(251, 113, 133, 0.38);
+}
+
+.fit-card h3 {
+  margin: 0 0 14px;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.fit-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.fit-list li {
+  position: relative;
+  padding-left: 24px;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.fit-card-yes .fit-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--accent-green);
+  font-weight: 800;
+}
+
+.fit-card-no .fit-list li::before {
+  content: "✕";
+  position: absolute;
+  left: 0;
+  color: var(--accent-red);
+  font-weight: 800;
+}
+
+.brand-trust {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 20px 22px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-purple);
+  background: linear-gradient(145deg, rgba(124, 58, 237, 0.16), rgba(15, 23, 54, 0.55));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.brand-trust-text {
+  display: grid;
+  gap: 5px;
+  color: var(--text-secondary);
+  font-size: 0.94rem;
+  line-height: 1.65;
+}
+
+.brand-trust-text strong {
+  color: #fff;
+  font-size: 1rem;
+}
+
+.brand-trust-mail {
+  padding: 9px 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(250, 204, 21, 0.45);
+  background: rgba(250, 204, 21, 0.1);
+  color: #fde047;
+  font-weight: 700;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.brand-trust-mail:hover {
+  background: rgba(250, 204, 21, 0.18);
+  border-color: rgba(250, 204, 21, 0.7);
+}
+
+.value-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin: 0 0 16px;
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  border: 1px dashed rgba(250, 204, 21, 0.5);
+  background: rgba(250, 204, 21, 0.08);
+  color: #f1f5f9;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.value-total strong {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--cta-yellow);
+  line-height: 1;
+}
+
+.sticky-note {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #86efac;
+}
+
+@media (min-width: 640px) {
+  .fit-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .brand-trust {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand-trust-mail {
+    flex-shrink: 0;
+  }
+}
+
+@media (min-width: 860px) {
+  .hero-support {
+    text-align: left;
+  }
+  .use-steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

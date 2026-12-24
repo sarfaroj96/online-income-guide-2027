@@ -174,8 +174,9 @@
   document.querySelectorAll('[data-buy-cta]').forEach((cta) => {
     if (hasCheckoutUrl) {
       cta.setAttribute('href', cfg.checkoutUrl);
-      cta.setAttribute('target', '_blank');
-      cta.setAttribute('rel', 'noopener noreferrer');
+      // Same-tab checkout: smoother for Facebook / mobile in-app traffic.
+      cta.removeAttribute('target');
+      cta.removeAttribute('rel');
     }
 
     cta.addEventListener('click', (e) => {
