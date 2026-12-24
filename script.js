@@ -303,4 +303,37 @@
         // Keep hidden when no verified live order data is available
       });
   }
+
+  /* ---------- Hero trust video (lazy-loaded in parts, plays on click) ---------- */
+  const playBtn = document.getElementById('videoPlayBtn');
+  const guideVideo = document.getElementById('guideVideo');
+  if (playBtn && guideVideo) {
+    let videoUrl = null;
+    playBtn.addEventListener('click', async () => {
+      const label = playBtn.querySelector('.video-play-text');
+      try {
+        if (!videoUrl) {
+          const parts = [];
+          for (let i = 0; i < 4; i++) {
+            if (label) label.textContent = `Video load ho raha hai… ${Math.round((i / 4) * 100)}%`;
+            const res = await fetch(`assets/video-${i}.txt`);
+            if (!res.ok) throw new Error('load failed');
+            parts.push(await res.text());
+          }
+          const binary = atob(parts.join(''));
+          const bytes = new Uint8Array(binary.length);
+          for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+          videoUrl = URL.createObjectURL(new Blob([bytes], { type: 'video/mp4' }));
+          guideVideo.src = videoUrl;
+        }
+        playBtn.hidden = true;
+        const poster = document.querySelector('.video-poster');
+        if (poster) poster.hidden = true;
+        guideVideo.hidden = false;
+        await guideVideo.play();
+      } catch (_) {
+        if (label) label.textContent = 'Video load nahi hua — dobara tap karo';
+      }
+    });
+  }
 })();
