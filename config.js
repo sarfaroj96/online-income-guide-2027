@@ -36,7 +36,7 @@ window.SITE_CONFIG = {
   genuineDeadlineNote: '',
 
   // Analytics Placeholders (leave empty '' until you add your real IDs)
-  metaPixelId: '',      // e.g., '1234567890123456'
+  metaPixelId: '2414333452732536',      // e.g., '1234567890123456'
   ga4MeasurementId: '', // e.g., 'G-XXXXXXXXXX'
 
   // Optional VERIFIED live purchase notifications API endpoint.
