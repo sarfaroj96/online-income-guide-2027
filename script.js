@@ -275,18 +275,17 @@
       });
   }
 
-  /* ---------- Hero trust video (lazy-loaded in parts, plays on click) ---------- */
+  /* ---------- Hero trust video (top of page, autoplays muted on load) ---------- */
   const playBtn = document.getElementById('videoPlayBtn');
   const guideVideo = document.getElementById('guideVideo');
   if (playBtn && guideVideo) {
-    let videoUrl = null;
-    playBtn.addEventListener('click', async () => {
-      const label = playBtn.querySelector('.video-play-text');
-      try {
-        if (!videoUrl) {
+    const label = playBtn.querySelector('.video-play-text');
+    let videoReady = null;
+    const loadVideo = () => {
+      if (!videoReady) {
+        videoReady = (async () => {
           const parts = [];
           for (let i = 0; i < 4; i++) {
-            if (label) label.textContent = `Video load ho raha hai… ${Math.round((i / 4) * 100)}%`;
             const res = await fetch(`assets/video-${i}.txt`);
             if (!res.ok) throw new Error('load failed');
             parts.push(await res.text());
@@ -294,14 +293,40 @@
           const binary = atob(parts.join(''));
           const bytes = new Uint8Array(binary.length);
           for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
-          videoUrl = URL.createObjectURL(new Blob([bytes], { type: 'video/mp4' }));
-          guideVideo.src = videoUrl;
-        }
-        playBtn.hidden = true;
-        const poster = document.querySelector('.video-poster');
-        if (poster) poster.hidden = true;
-        guideVideo.hidden = false;
+          guideVideo.src = URL.createObjectURL(new Blob([bytes], { type: 'video/mp4' }));
+        })();
+      }
+      return videoReady;
+    };
+    const showVideo = () => {
+      const poster = document.querySelector('.video-poster');
+      if (poster) poster.hidden = true;
+      guideVideo.hidden = false;
+    };
+    // Autoplay (muted, as browsers require) as soon as the page opens.
+    (async () => {
+      try {
+        if (label) label.textContent = 'Video load ho raha hai…';
+        await loadVideo();
+        showVideo();
+        guideVideo.muted = true;
         await guideVideo.play();
+        playBtn.classList.add('sound-on');
+        if (label) label.textContent = '🔊 Sound on karo';
+      } catch (_) {
+        if (label) label.textContent = 'Video dekho — 49 second';
+      }
+    })();
+    playBtn.addEventListener('click', async () => {
+      try {
+        await loadVideo();
+        showVideo();
+        if (guideVideo.muted || guideVideo.paused) {
+          guideVideo.muted = false;
+          guideVideo.currentTime = 0;
+          await guideVideo.play();
+          playBtn.hidden = true;
+        }
       } catch (_) {
         if (label) label.textContent = 'Video load nahi hua — dobara tap karo';
       }
