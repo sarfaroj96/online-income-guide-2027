@@ -2098,3 +2098,9 @@ button {
   text-shadow: 0 2px 14px rgba(0,0,0,0.8);
 }
 .video-frame video { position: absolute; inset: 0; }
+.video-frame video[hidden],
+.video-poster[hidden],
+.video-play[hidden] { display: none !important; }
+.video-poster { z-index: 1; }
+.video-play { z-index: 2; }
+.video-frame video { z-index: 3; }
